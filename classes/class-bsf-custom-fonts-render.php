@@ -299,7 +299,7 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 		 *
 		 * @param Array $fonts Selected Google Fonts in the Astra Customizer Settings.
 		 * @return Array Google fonts array which do not contain same fonts as the custom fonts.
-		 *
+
 		 * @since  2.0.0
 		 */
 		public function remove_custom_font_google_url( $fonts ) {
@@ -397,7 +397,10 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 
 			if ( $query_posts ) {
 				foreach ( $query_posts as $key => $post_id ) {
-					$font_styles .= get_post_meta( $post_id, 'fonts-face', true );
+					$font_face = get_post_meta( $post_id, 'fonts-face', true );
+					if ( is_string( $font_face ) ) {
+						$font_styles .= $font_face;
+					}
 				}
 				wp_reset_postdata();
 			}
